@@ -1,0 +1,33 @@
+# <mcp-name> MCP sidecar Docker Compose template
+#
+# Place on the VPS, for example:
+#   /opt/mcp-hub/<mcp-name>.docker-compose.yml
+#
+# Deploy:
+#   docker compose --env-file <mcp-name>.env -f <mcp-name>.docker-compose.yml up -d
+
+services:
+  <mcp-name>:
+    container_name: <mcp-name>-mcp
+    image: ghcr.io/<owner>/<mcp-name>-mcp:sha-<short>
+    pull_policy: missing
+    env_file:
+      - <mcp-name>.env
+    restart: unless-stopped
+    networks:
+      - mcp-hub-internal
+    labels:
+      - "traefik.enable=false"
+    # No host ports by default. The hub reaches this service by Docker DNS:
+    # http://<mcp-name>-mcp:8080/mcp
+
+networks:
+  mcp-hub-internal:
+    external: true
+
+# Production constraints:
+# - Use a pinned sha tag or image digest.
+# - Do not deploy production with :latest.
+# - Join only the internal hub network unless your design explicitly requires more.
+# - Keep reverse proxy discovery disabled for private sidecars.
+# - Keep env files out of git and chmod 600 on the VPS.

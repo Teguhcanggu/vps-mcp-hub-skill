@@ -1,0 +1,23 @@
+# Public-safe example only. Do not put production IDs or secret values here.
+
+hub:
+  base_url: "https://mcp.example.com"
+  endpoint_path: "/example-namespace/mcp"
+  auth:
+    mode: "oauth-or-bearer"
+
+namespace:
+  name: "example-namespace"
+  id: "<namespace-id>"
+
+servers:
+  - name: "<mcp-name>"
+    runtime_type: "STREAMABLE_HTTP"
+    internal_url: "http://<mcp-name>-mcp:8080/mcp"
+    image: "ghcr.io/<owner>/<mcp-name>-mcp:sha-<short>"
+    env_refs:
+      - "<ENV_VAR_NAME>"
+    risk_class: "L1"
+    allowed_tools:
+      - "<mcp-name>__search"
+      - "<mcp-name>__fetch"
